@@ -4,7 +4,17 @@ const routes = [
     component: () => import('@/layouts/MainLayout.vue'),
     children: [
       { path: '', component: () => import('@/pages/IndexPage.vue') },
-      { path: 'second', component: () => import('@/pages/SecondPage.vue') }
+      { path: 'config', component: () => import('@/pages/admin/Config.vue') },
+      { path: 'MembersManagement', component: () => import('@/pages/admin/MembersManagementPage.vue') },
+      { path: 'ddashboard', component: () => import('@/pages/dispatcher/DispatcherDashboardPage.vue') },
+      { path: 'incidentHistory', component: () => import('@/pages/dispatcher/IncidentHistoryPage.vue') },
+      { path: 'liveIncident', component: () => import('@/pages/dispatcher/LiveIncidentPage.vue') },
+      { path: 'operativacHomePage', component: () => import('@/pages/operativac/OperativacHomePage.vue') },
+      { path: 'activeIncidents', component: () => import('@/pages/operativac/ActiveIncidentDetailsPage.vue') },
+      { path: 'ALARM', component: () => import('@/pages/operativac/ALARM.vue') },
+      { path: 'login', component: () => import('@/pages/LoginPage.vue') },
+      { path: 'profile', component: () => import('@/pages/ProfilePage.vue') }
+      
     ]
   },
 
