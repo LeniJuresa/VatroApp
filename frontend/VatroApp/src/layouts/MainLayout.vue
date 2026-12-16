@@ -2,30 +2,36 @@
   <q-layout view="lHh Lpr lFf">
     <q-header elevated>
       <q-toolbar>
-        <q-btn
-          flat
-          dense
-          round
-          icon="menu"
-          aria-label="Menu"
-          @click="toggleLeftDrawer"
-        />
+        <q-btn flat dense round icon="menu" aria-label="Menu" @click="toggleLeftDrawer" />
 
-        <q-toolbar-title> Quasar App </q-toolbar-title>
+        <q-toolbar-title class="text-h5 text-bold"> VatroApp </q-toolbar-title>
+        <q-toolbar-title> Završni rad </q-toolbar-title>
 
-        <div>Quasar v{{ $q.version }}</div>
+        <div>VatroApp v1.0</div>
       </q-toolbar>
     </q-header>
 
     <q-drawer v-model="leftDrawerOpen" show-if-above bordered>
       <q-list>
-        <q-item-label header> Essential Links </q-item-label>
+        <q-item-label class="text-h6"> DEBUG NAVIGACIJA</q-item-label>
+        <template v-for="item in menuItems" :key="item.label">
+          <template v-if="item.header">
+            <q-separator spaced />
+            
+            <q-item-label header>{{ item.header }}</q-item-label>
+          </template>
 
-        <EssentialLink
-          v-for="link in linksList"
-          :key="link.label"
-          v-bind="link"
-        />
+          <q-item clickable :to="item.to" exact>
+            <q-item-section avatar>
+              <q-icon :name="item.icon" />
+            </q-item-section>
+
+            <q-item-section>
+              <q-item-label>{{ item.label }}</q-item-label>
+              <q-item-label caption>{{ item.caption }}</q-item-label>
+            </q-item-section>
+          </q-item>
+        </template>
       </q-list>
     </q-drawer>
 
@@ -35,52 +41,86 @@
   </q-layout>
 </template>
 
+
 <script setup>
 import { ref } from 'vue'
-import EssentialLink from '@/components/EssentialLink.vue'
 
-const linksList = [
+const menuItems = [
   {
-    label: 'Docs',
-    caption: 'quasar.dev',
-    icon: 'school',
-    link: 'https://quasar.dev'
+    header: 'Općenito',
+    label: 'Početna',
+    caption: 'Glavni pregled',
+    icon: 'home',
+    to: '/'
   },
   {
-    label: 'GitHub',
-    caption: 'github.com/quasarframework',
-    icon: 'code',
-    link: 'https://github.com/quasarframework'
+    label: 'Prijava',
+    caption: 'Login korisnika',
+    icon: 'login',
+    to: '/login'
   },
   {
-    label: 'Discord Chat Channel',
-    caption: 'chat.quasar.dev',
-    icon: 'chat',
-    link: 'https://chat.quasar.dev'
+    label: 'Profil',
+    caption: 'Postavke i specijalnosti',
+    icon: 'person',
+    to: '/profile'
+  },
+
+
+  {
+    header: 'Dispačer',
+    label: 'Dispačer Dashboard',
+    caption: 'Pokretanje uzbune',
+    icon: 'dashboard',
+    to: '/ddashboard'
   },
   {
-    label: 'Forum',
-    caption: 'forum.quasar.dev',
-    icon: 'record_voice_over',
-    link: 'https://forum.quasar.dev'
+    label: 'Aktivna intervencija',
+    caption: 'Live odaziv operativaca',
+    icon: 'sensors',
+    to: '/liveIncident'
   },
   {
-    label: 'Twitter',
-    caption: '@quasarframework',
-    icon: 'rss_feed',
-    link: 'https://twitter.quasar.dev'
+    label: 'Povijest intervencija',
+    caption: 'Arhiva događaja',
+    icon: 'history',
+    to: '/incidentHistory'
+  },
+
+
+  {
+    header: 'Operativac',
+    label: 'Operativac Početna',
+    caption: 'Status dostupnosti',
+    icon: 'local_fire_department',
+    to: '/operativacHomePage'
   },
   {
-    label: 'Facebook',
-    caption: '@QuasarFramework',
-    icon: 'public',
-    link: 'https://facebook.quasar.dev'
+    label: 'Aktivni detalji',
+    caption: 'Detalji trenutne intervencije',
+    icon: 'assignment',
+    to: '/activeIncidents'
   },
   {
-    label: 'Quasar Awesome',
-    caption: 'Community Quasar projects',
-    icon: 'favorite',
-    link: 'https://awesome.quasar.dev'
+    label: 'ALARM',
+    caption: 'Ekran dolaznog poziva',
+    icon: 'notifications_active',
+    to: '/ALARM'
+  },
+
+
+  {
+    header: 'Administracija',
+    label: 'Upravljanje članovima',
+    caption: 'Uloge i specijalnosti',
+    icon: 'group',
+    to: '/MembersManagement'
+  },
+  {
+    label: 'Konfiguracija',
+    caption: 'Checkliste i postavke',
+    icon: 'settings',
+    to: '/config'
   }
 ]
 
